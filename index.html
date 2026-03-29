@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaza Savings Calculator</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f7f7f4;
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+.calc-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+}
+ 
+.calc-header {
+  background: #1B3A2F;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+ 
+.calc-header .eyebrow {
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+ 
+.calc-header h2 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+ 
+.slider-card {
+  background: #fff;
+  border: 1px solid #e4e4de;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+ 
+.slider-card label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+ 
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+ 
+.slider-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1B3A2F;
+  min-width: 40px;
+  text-align: right;
+  line-height: 1;
+}
+ 
+.slider-unit {
+  font-size: 12px;
+  color: #999;
+  text-align: right;
+  margin-top: 3px;
+}
+ 
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+ 
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1B3A2F;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px #1B3A2F;
+  transition: transform 0.1s;
+}
+ 
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+ 
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1B3A2F;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px #1B3A2F;
+}
+ 
+.tick-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 2px 0;
+}
+ 
+.tick-row span {
+  font-size: 11px;
+  color: #bbb;
+  width: 16px;
+  text-align: center;
+}
+ 
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+ 
+.stat-card {
+  background: #fff;
+  border: 1px solid #e4e4de;
+  border-radius: 12px;
+  padding: 16px;
+}
+ 
+.stat-card .stat-label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 6px;
+}
+ 
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 3px;
+  transition: color 0.25s;
+  line-height: 1;
+}
+ 
+.stat-card .stat-sub {
+  font-size: 11px;
+  color: #bbb;
+  margin: 0;
+}
+ 
+.stat-card.is-halves .stat-value {
+  color: #1B3A2F;
+}
+ 
+.stat-card.is-eighths .stat-value {
+  color: #333;
+}
+ 
+.saving-card {
+  background: #1B3A2F;
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+ 
+.saving-card .saving-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 6px;
+}
+ 
+.saving-card .saving-amount {
+  color: #fff;
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+ 
+.saving-card .saving-annual {
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+  margin: 0;
+}
+ 
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+ 
+.pop {
+  animation: pop 0.25s ease-out;
+}
+ 
+.cta-btn {
+  display: block;
+  background: #fff;
+  border: 2px solid #1B3A2F;
+  color: #1B3A2F;
+  text-align: center;
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.01em;
+}
+ 
+.cta-btn:hover {
+  background: #1B3A2F;
+  color: #fff;
+}
+ 
+.footnote {
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+ 
+<div class="calc-wrap">
+ 
+  <div class="calc-header">
+    <p class="eyebrow">savings calculator</p>
+    <h2>How much could you save<br>buying a half?</h2>
+  </div>
+ 
+  <div class="slider-card">
+    <label for="eighths-slider">How many eighths do you buy each month?</label>
+    <div class="slider-row">
+      <input type="range" id="eighths-slider" min="1" max="8" value="4" step="1">
+      <div>
+        <div class="slider-number" id="slider-display">4</div>
+        <div class="slider-unit">eighths</div>
+      </div>
+    </div>
+    <div class="tick-row">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+    </div>
+  </div>
+ 
+  <div class="stats-grid">
+    <div class="stat-card is-eighths">
+      <p class="stat-label">Buying eighths</p>
+      <p class="stat-value" id="eighths-cost">$200</p>
+      <p class="stat-sub">$14.29 per gram</p>
+    </div>
+    <div class="stat-card is-halves">
+      <p class="stat-label">Buying halves</p>
+      <p class="stat-value" id="halves-cost">$160</p>
+      <p class="stat-sub">$11.43 per gram</p>
+    </div>
+  </div>
+ 
+  <div class="saving-card">
+    <p class="saving-label">your monthly saving</p>
+    <p class="saving-amount" id="saving-amount">$40</p>
+    <p class="saving-annual" id="saving-annual">That's $480 back in your pocket each year</p>
+  </div>
+ 
+  <a class="cta-btn" href="https://mood.com/shop/product-category/flower" target="_blank">
+    Shop Mood's half-ounce flower
+  </a>
+ 
+  <p class="footnote">Based on $50 per eighth and $160 per half-ounce. Per-gram comparison.</p>
+ 
+</div>
+ 
+<script>
+var slider = document.getElementById('eighths-slider');
+var sliderDisplay = document.getElementById('slider-display');
+var eighthsCostEl = document.getElementById('eighths-cost');
+var halvesCostEl = document.getElementById('halves-cost');
+var savingAmountEl = document.getElementById('saving-amount');
+var savingAnnualEl = document.getElementById('saving-annual');
+ 
+var EIGHTH_PRICE = 50;
+var HALF_RATE = 160 / 14;
+ 
+function updateFill() {
+  var min = parseInt(slider.min);
+  var max = parseInt(slider.max);
+  var val = parseInt(slider.value);
+  var pct = ((val - min) / (max - min)) * 100;
+  slider.style.background = 'linear-gradient(to right, #1B3A2F ' + pct + '%, #D8D8D2 ' + pct + '%)';
+}
+ 
+function animatePop(el) {
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+ 
+function calculate() {
+  var n = parseInt(slider.value);
+  var grams = n * 3.5;
+  var eighthsTotal = n * EIGHTH_PRICE;
+  var halvesTotal = Math.round(grams * HALF_RATE);
+  var saved = eighthsTotal - halvesTotal;
+  var annual = saved * 12;
+ 
+  sliderDisplay.textContent = n;
+  eighthsCostEl.textContent = '$' + eighthsTotal;
+  halvesCostEl.textContent = '$' + halvesTotal;
+  savingAmountEl.textContent = '$' + saved;
+  savingAnnualEl.textContent = "That\u2019s $" + annual + " back in your pocket each year";
+ 
+  animatePop(savingAmountEl);
+  updateFill();
+}
+ 
+slider.addEventListener('input', calculate);
+updateFill();
+</script>
+ 
+</body>
+</html>
